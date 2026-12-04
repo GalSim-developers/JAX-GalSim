@@ -587,6 +587,14 @@ The JAX-GalSim version of ``drawImage``
 - requires that the ``maxN`` option be a constant since PhotonArrays are allocated
   with ``maxN`` photons when this option is used and arrays in JAX must have static sizes.
 - raises a generic ``Exception`` instead of a more specific exception for some invalid inputs
+- does not implement real-space convolution by the pixel. ``method='real_space'``
+  raises a ``NotImplementedError`` for a profile that is analytic in real space
+  (e.g. a ``Gaussian``, a ``Sum`` or ``Transformation`` of such profiles, or an
+  ``InterpolatedImage``); for a ``Convolution`` or ``Deconvolution`` it falls back to
+  the FFT method with a warning, as in GalSim. With ``method='auto'``, profiles with
+  hard edges (a ``Box`` or ``Pixel``, or a ``Sum`` or ``Transformation`` that contains
+  one) also raise, since GalSim would draw these in real space; use ``method='fft'``,
+  ``'no_pixel'`` or ``'sb'`` for them instead.
 """,
     )
     def drawImage(
