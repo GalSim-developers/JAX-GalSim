@@ -592,8 +592,9 @@ The JAX-GalSim version of ``drawImage``
   (e.g. a ``Gaussian``, a ``Sum`` or ``Transformation`` of such profiles, or an
   ``InterpolatedImage``); for a ``Convolution`` or ``Deconvolution`` it falls back to
   the FFT method with a warning, as in GalSim. With ``method='auto'``, profiles with
-  hard edges (``Box``, ``Pixel``) also raise, since GalSim would draw these in real
-  space; use ``method='fft'``, ``'no_pixel'`` or ``'sb'`` for them instead.
+  hard edges (a ``Box`` or ``Pixel``, or a ``Sum`` or ``Transformation`` that contains
+  one) also raise, since GalSim would draw these in real space; use ``method='fft'``,
+  ``'no_pixel'`` or ``'sb'`` for them instead.
 """,
     )
     def drawImage(
