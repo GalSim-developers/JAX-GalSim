@@ -248,7 +248,7 @@ class Convolution(GSObject):
             return self.obj_list[0].is_analytic_x
         elif self.real_space and len(self.obj_list) == 2:
             ax_list = [obj.is_analytic_x for obj in self.obj_list]
-            return jnp.all(jnp.arry(ax_list)).item()  # return a bool
+            return jnp.all(jnp.array(ax_list)).item()  # return a bool
         else:
             return False
 
