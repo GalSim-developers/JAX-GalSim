@@ -15,12 +15,10 @@ from jax_galsim.photon_array import PhotonArray
 The JAX-GalSim version of ``Convolve``
 
 - does not support ChromaticConvolutions
-- only supports Fourier-space (FFT) convolution. Real-space convolution is not
-  implemented: if real space would be used (``real_space=True``, or the default
-  ``real_space=None`` with two objects that both have hard edges), a
-  ``NotImplementedError`` is raised. As in GalSim, real space falls back to the FFT
-  method with a warning when there are more than two objects or when a component
-  is not analytic in real space.
+- does not implement real-space convolution: where GalSim would use it (see
+  ``Convolution`` for when), a ``NotImplementedError`` is raised. As in GalSim,
+  more than two profiles, or a component not analytic in real space, instead fall
+  back to the FFT method with a warning.
 """,
 )
 def Convolve(*args, **kwargs):
@@ -44,8 +42,8 @@ def Convolve(*args, **kwargs):
 @implements(
     _galsim.Convolution,
     lax_description="""\
-Only supports Fourier-space (FFT) convolution. Real-space convolution is not
-implemented and raises a ``NotImplementedError`` (see ``Convolve``).
+Does not implement real-space convolution: where GalSim would use it (see below),
+a ``NotImplementedError`` is raised.
 """,
 )
 @register_pytree_node_class
