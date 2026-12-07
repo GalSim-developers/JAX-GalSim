@@ -11,7 +11,15 @@ from jax_galsim.photon_array import PhotonArray
 
 @implements(
     _galsim.Convolve,
-    lax_description="""Does not support ChromaticConvolutions""",
+    lax_description="""\
+The JAX-GalSim version of ``Convolve``
+
+- does not support ChromaticConvolutions
+- does not implement real-space convolution: where GalSim would use it (see
+  ``Convolution`` for when), a ``NotImplementedError`` is raised. As in GalSim,
+  more than two profiles, or a component not analytic in real space, instead fall
+  back to the FFT method with a warning.
+""",
 )
 def Convolve(*args, **kwargs):
     if len(args) == 0:
@@ -33,7 +41,10 @@ def Convolve(*args, **kwargs):
 
 @implements(
     _galsim.Convolution,
-    lax_description="""Only supports 'fft' convolution.""",
+    lax_description="""\
+Does not implement real-space convolution: where GalSim would use it (see below),
+a ``NotImplementedError`` is raised.
+""",
 )
 @register_pytree_node_class
 class Convolution(GSObject):
@@ -235,7 +246,7 @@ class Convolution(GSObject):
             return self.obj_list[0].is_analytic_x
         elif self.real_space and len(self.obj_list) == 2:
             ax_list = [obj.is_analytic_x for obj in self.obj_list]
-            return jnp.all(jnp.arry(ax_list)).item()  # return a bool
+            return jnp.all(jnp.array(ax_list)).item()  # return a bool
         else:
             return False
 
