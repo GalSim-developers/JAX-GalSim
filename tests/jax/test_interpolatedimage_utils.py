@@ -27,8 +27,7 @@ FRAC_TEST_TO_KEEP = 0.5
     [
         Nearest(),
         Linear(),
-        # this is really slow right now and I am not sure why will fix later
-        # SincInterpolant(),
+        SincInterpolant(),
         Linear(),
         Cubic(),
         Quintic(),
